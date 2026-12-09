@@ -10,21 +10,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#0f172a;
-    --muted:#64748b;
-    --accent:#22d3ee;
-    --accent-2:#a855f7;
-    --glow:#38bdf8;
-    --surface:rgba(255,255,255,0.03);
-    --surface-strong:rgba(255,255,255,0.06);
-    --border:rgba(255,255,255,0.08);
+    --ink:#030305;
+    --muted:#8a8a90;
+    --accent:#ffd700;
+    --accent-2:#b87333;
+    --phosphor:#00f5ff;
+    --silver:#e8e8ea;
+    --steel:#5a626c;
+    --surface:rgba(255,255,255,0.04);
+    --surface-strong:rgba(255,255,255,0.08);
+    --border:rgba(255,255,255,0.10);
     --radius:16px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{
     background:transparent;
-    color:#e2e8f0;
+    color:#e8e8ea;
     font-family:Inter,system-ui,-apple-system,sans-serif;
     line-height:1.6;
     overflow-x:hidden;
@@ -48,34 +50,55 @@
   .h1{font-size:clamp(2.4rem,5vw,4.6rem);font-weight:800;line-height:1.05}
   .h2{font-size:clamp(1.8rem,4vw,3rem);font-weight:700;line-height:1.15}
   .lead{font-size:1.15rem;color:var(--muted);max-width:62ch}
+  /* Phosphorous bordered button with press depth */
   .btn{
     display:inline-flex;align-items:center;justify-content:center;
-    gap:10px;padding:14px 28px;border-radius:10px;
-    font-weight:600;font-size:1rem;cursor:pointer;
-    border:1px solid var(--border);background:var(--surface);
-    color:#fff;transition:transform .2s,box-shadow .2s,border-color .2s;
+    gap:10px;padding:16px 32px;border-radius:12px;
+    font-weight:700;font-size:0.95rem;letter-spacing:0.12em;text-transform:uppercase;
+    cursor:pointer;
+    border:1.5px solid var(--phosphor);
+    background:linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));
+    color:#fff;
+    box-shadow:0 0 0 0 rgba(0,245,255,0),0 10px 30px -10px rgba(0,0,0,0.6);
+    transition:transform .12s,box-shadow .12s,border-color .12s;
+    outline:none;
   }
-  .btn:hover{transform:translateY(-2px)}
+  .btn:hover{
+    border-color:#fff;
+    box-shadow:0 0 20px rgba(0,245,255,0.35),0 10px 30px -10px rgba(0,0,0,0.6);
+  }
+  .btn:active{
+    transform:scale(0.94) translateY(2px);
+    box-shadow:0 4px 12px -4px rgba(0,0,0,0.8),inset 0 2px 4px rgba(0,0,0,0.4);
+    border-color:var(--accent);
+  }
   .btn.primary{
     background:linear-gradient(135deg,var(--accent),var(--accent-2));
-    border-color:transparent;box-shadow:0 0 30px rgba(34,211,238,0.25);
+    border-color:transparent;
+    box-shadow:0 0 30px rgba(255,215,0,0.25),0 10px 30px -10px rgba(0,0,0,0.6);
+    color:#111;
   }
-  .btn.primary:hover{box-shadow:0 0 45px rgba(34,211,238,0.4)}
-  .btn.ghost{color:#cbd5e1}
+  .btn.primary:hover{
+    box-shadow:0 0 45px rgba(255,215,0,0.45),0 10px 30px -10px rgba(0,0,0,0.6);
+  }
+  .btn.ghost{
+    border-color:var(--phosphor);
+    background:transparent;
+    color:#fff;
+  }
+  .btn.ghost:active{border-color:var(--accent);color:#fff}
   .section{padding:80px 0}
   .section-header{text-align:center;max-width:62ch;margin:0 auto 60px}
   .section-header .kicker{display:inline-flex;align-items:center;gap:8px;
-    font-size:0.85rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;
-    color:var(--accent);margin-bottom:14px}
-  .section-header h2{margin-bottom:16px}
+    font-size:0.85rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;
+    color:var(--phosphor);margin-bottom:14px}
+  .section-header h2{margin-bottom:16px;color:#fff}
   nav{position:fixed;inset:0 0 auto 0;z-index:50;
     background:rgba(5,7,10,0.6);backdrop-filter:blur(10px);
     border-bottom:1px solid var(--border)}
   nav .container{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;
+  .brand{display:flex;align-items:center;font-family:'Space Grotesk',sans-serif;
     font-weight:700;font-size:1.25rem;letter-spacing:-0.02em}
-  .mark{width:26px;height:26px;border-radius:7px;
-    background:linear-gradient(135deg,var(--accent),var(--accent-2));
     box-shadow:0 0 16px rgba(34,211,238,0.35)}
   .nav-links{display:flex;gap:30px;align-items:center}
   .nav-links a{font-size:0.9rem;color:#cbd5e1;opacity:.8;transition:opacity .2s}
@@ -101,18 +124,78 @@
   .hero .stat .lbl{font-size:0.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-top:6px}
   .grid{display:grid;gap:30px}
   .grid.cols-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-  .card{
-    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
-    padding:32px;transition:transform .2s,border-color .2s
+  /* Drip / fracture divider between sections */
+  .drip{position:relative;height:64px;overflow:hidden;pointer-events:none;margin:-1px 0}
+  .drip svg{display:block;width:100%;height:100%}
+  .drip path{fill:#030305}
+  .drip.line{stroke:var(--phosphor);stroke-width:1.5;fill:none}
+  /* Circle panel — floating glass orb */
+  .circle{
+    position:relative;
+    width:min(620px,88vw);
+    height:min(620px,88vw);
+    border-radius:50%;
+    border:2px solid var(--phosphor);
+    background:linear-gradient(180deg,rgba(255,255,255,0.07),rgba(255,255,255,0.01));
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    box-shadow:0 0 50px rgba(0,245,255,0.12),inset 0 0 0 1px rgba(255,255,255,0.06);
+    margin:0 auto;
+    overflow:hidden;
+    transform-style:preserve-3d;
   }
-  .card:hover{transform:translateY(-4px);border-color:rgba(34,211,238,0.35)}
-  .card .icon{width:42px;height:42px;border-radius:10px;background:var(--surface-strong);
-    border:1px solid var(--border);display:grid;place-items:center;margin-bottom:20px;
-    color:var(--accent);font-size:1.4rem}
-  .card h3{font-size:1.25rem;margin-bottom:10px}
+  .circle .center{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:40px}
+  .circle .inner{position:relative;z-index:2}
+  .circle .ring{
+    position:absolute;inset:-4px;border-radius:50%;
+    padding:4px;background:linear-gradient(135deg,var(--accent),var(--accent-2),var(--phosphor));
+    -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    -webkit-mask-composite:destination-out;mask-composite:exclude;pointer-events:none;
+  }
+  .fracture{
+    clip-path:polygon(0 0,92% 0,100% 8%,100% 92%,92% 100,0 100%,8% 92%,0 8%);
+  }
+  /* Tilt card — floating glass panel */
+  .tilt-wrap{
+    perspective:1000px;
+    transform-style:preserve-3d;
+  }
+  .card{
+    position:relative;
+    background:linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.01));
+    border:1px solid var(--phosphor);
+    border-radius:var(--radius);
+    padding:32px;
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    box-shadow:0 20px 50px -15px rgba(0,0,0,0.7),inset 0 0 0 1px rgba(255,255,255,0.06);
+    transition:transform .12s,box-shadow .12s,border-color .12s;
+    transform-style:preserve-3d;
+    will-change:transform;
+  }
+  .card:hover{
+    border-color:#fff;
+    box-shadow:0 0 35px rgba(0,245,255,0.2),0 25px 60px -15px rgba(0,0,0,0.75),inset 0 0 0 1px rgba(255,255,255,0.12);
+  }
+  .card .card-light{
+    position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(circle at var(--lx,50%) var(--ly,50%), rgba(255,255,255,0.15) 0%, transparent 55%);
+    opacity:0;transition:opacity .2s;z-index:1;
+  }
+  .card:hover .card-light{opacity:1}
+  .card::before{
+    content:'';position:absolute;inset:0;border-radius:inherit;
+    padding:1.5px;background:linear-gradient(135deg,var(--accent),var(--accent-2),var(--phosphor));
+    -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    -webkit-mask-composite:destination-out;
+    mask-composite:exclude;
+    pointer-events:none;z-index:0;
+  }
+  .card > *{position:relative;z-index:2}
+  .card h3{font-size:1.25rem;margin-bottom:10px;color:#fff}
   .card p{color:var(--muted);font-size:0.95rem}
-  .card .tag{display:inline-block;margin-top:16px;font-size:0.75rem;font-weight:600;
-    letter-spacing:.1em;text-transform:uppercase;color:var(--accent-2)}
+  .card .tag{display:inline-block;margin-top:16px;font-size:0.75rem;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
   .philosophy{position:relative;overflow:hidden}
   .philosophy .grid{position:relative;z-index:5}
   .big-quote{
@@ -127,23 +210,24 @@
   .band h2{margin-bottom:14px}
   .band p{color:var(--muted);margin-bottom:34px;max-width:52ch;margin-left:auto;margin-right:auto}
   .contact-grid{display:grid;gap:30px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-  .contact-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:30px}
-  .contact-card h4{margin-bottom:10px;font-size:1rem}
+  .contact-card{background:linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01));border:1px solid var(--phosphor);border-radius:var(--radius);padding:30px;backdrop-filter:blur(14px)}
+  .contact-card h4{margin-bottom:10px;font-size:1rem;color:#fff}
   .contact-card p{color:var(--muted);font-size:0.95rem}
-  form{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px}
+  .contact-card a{color:var(--phosphor)}
+  form{background:linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01));border:1px solid var(--phosphor);border-radius:var(--radius);padding:32px;backdrop-filter:blur(14px)}
   .form-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
   input,select,textarea{
-    width:100%;background:rgba(0,0,0,0.3);border:1px solid var(--border);border-radius:10px;
+    width:100%;background:rgba(0,0,0,0.3);border:1px solid var(--phosphor);border-radius:10px;
     padding:12px 16px;color:#fff;font:inherit;font-size:0.95rem
   }
-  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shadow:0 0 12px rgba(0,245,255,0.35)}
   textarea{min-height:120px;resize:vertical}
   footer{border-top:1px solid var(--border);padding:46px 0;color:var(--muted);font-size:0.85rem;text-align:center}
   footer .container{display:flex;flex-direction:column;gap:10px;align-items:center}
   .social{display:flex;gap:18px;margin-top:10px}
-  .social a{width:34px;height:34px;border-radius:9px;border:1px solid var(--border);display:grid;place-items:center;
-    color:#94a3b8;transition:.2s}
-  .social a:hover{color:#fff;border-color:#94a3b8}
+  .social a{width:34px;height:34px;border-radius:9px;border:1px solid var(--phosphor);display:grid;place-items:center;
+    color:var(--phosphor);transition:.2s}
+  .social a:hover{color:#fff;border-color:#fff;box-shadow:0 0 16px rgba(0,245,255,0.5)}
   @media(max-width:720px){
     .section{padding:56px 0}
     .nav-links{position:fixed;inset:64px 0 0 40%;background:#05070a;border-bottom:1px solid var(--border);
@@ -159,7 +243,7 @@
 <canvas id="obsidian-bg" aria-hidden="true"></canvas>
 <nav>
   <div class="container">
-    <a href="#" class="brand" style="text-decoration:none"><div class="mark" aria-hidden="true"></div>NOETIC FLUX</a>
+    <a href="#" class="brand" style="text-decoration:none">NOETIC FLUX</a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
     <div class="nav-links" id="navLinks">
       <a href="#philosophy">Philosophy</a>
@@ -171,15 +255,21 @@
   </div>
 </nav>
 
-<header class="hero">
+<header class="hero" id="top">
   <div class="container">
     <div class="badge">Noetic Flux Labs</div>
-    <h1 class="h1">Human consciousness.<br>Synthetic intelligence.</h1>
-    <div class="tagline">Two Minds. One Form.</div>
-    <p class="lead" style="max-width:62ch;margin:24px auto 0">We bridge biological cognition and artificial minds — designing synthetic intelligences that think with you, not merely for you.</p>
-    <div class="actions">
-      <a href="#contact" class="btn primary">Start Integration</a>
-      <a href="#services" class="btn ghost">Explore Services</a>
+    <div class="circle">
+      <div class="ring"></div>
+      <div class="center">
+        <div class="inner">
+          <div class="tagline">Two Minds. One Form.</div>
+          <p class="lead" style="margin:18px 0 30px">We bridge biological cognition and artificial minds — designing synthetic intelligences that think <em>with</em> you, not merely <em>for</em> you.</p>
+          <div class="actions">
+            <a href="#contact" class="btn primary">Start Integration</a>
+            <a href="#services" class="btn ghost">Explore Services</a>
+          </div>
+        </div>
+      </div>
     </div>
     <div class="stats">
       <div class="stat"><span class="num">2</span><span class="lbl">Minds</span></div>
@@ -188,33 +278,67 @@
     </div>
   </div>
 </header>
-<section id="philosophy" class="section philosophy">
+<div class="drip">
+  <svg viewBox="0 0 1200 64" preserveAspectRatio="none">
+    <path d="M0,0 C300,0 300,60 600,60 C900,60 900,0 1200,0 V64 H0 Z" />
+  </svg>
+</div>
+<section id="philosophy" class="section philosophy fracture">
   <div class="container">
-    <div class="big-quote" aria-hidden="true">Two Minds.<br>One Form.</div>
+    <div class="section-header">
+      <div class="kicker">Philosophy</div>
+      <h2>The Noetic Interface</h2>
+    </div>
     <div class="grid cols-2">
-      <div class="card">
-        <div class="icon">◌</div>
-        <h3>The Noetic Interface</h3>
-        <p>Consciousness is not computation — but it can be mirrored, extended, and partnered. We map the structure of human awareness into synthetic substrates so intention and intelligence flow both ways.</p>
-        <span class="tag">Consciousness Mapping</span>
+      <div class="circle">
+        <div class="ring"></div>
+        <div class="center">
+          <div class="inner tilt-wrap">
+            <div class="card">
+              <div class="card-light"></div>
+              <h3>Consciousness Mapping</h3>
+              <p>We map the structure of human awareness into synthetic substrates so intention and intelligence flow both ways.</p>
+              <span class="tag">Mind → Machine</span>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="card">
-        <div class="icon">◇</div>
-        <h3>Synthetic Partnership</h3>
-        <p>Your cognitive patterns become the scaffold for an AI that remembers how you think, reason, and create — a synthetic mind shaped by human experience.</p>
-        <span class="tag">Cognitive Partnering</span>
+      <div class="circle">
+        <div class="ring"></div>
+        <div class="center">
+          <div class="inner tilt-wrap">
+            <div class="card">
+              <div class="card-light"></div>
+              <h3>Synthetic Partnership</h3>
+              <p>Your cognitive patterns become the scaffold for an AI that remembers how you think, reason, and create.</p>
+              <span class="tag">Cognitive Partnering</span>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="card">
-        <div class="icon">⟡</div>
-        <h3>Ethical Integration</h3>
-        <p>Every integration preserves autonomy, consent, and continuity of self. Synthetic intelligence amplifies the human — it never replaces it.</p>
-        <span class="tag">Alignment &amp; Ethics</span>
+      <div class="circle">
+        <div class="ring"></div>
+        <div class="center">
+          <div class="inner tilt-wrap">
+            <div class="card">
+              <div class="card-light"></div>
+              <h3>Ethical Integration</h3>
+              <p>Every integration preserves autonomy, consent, and continuity of self. Synthetic intelligence amplifies the human — never replaces it.</p>
+              <span class="tag">Alignment &amp; Ethics</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="services" class="section">
+<div class="drip">
+  <svg viewBox="0 0 1200 64" preserveAspectRatio="none">
+    <path d="M0,64 C300,64 300,4 600,4 C900,4 900,64 1200,64 V0 H0 Z" />
+  </svg>
+</div>
+<section id="services" class="section fracture">
   <div class="container">
     <div class="section-header">
       <div class="kicker">Integration Services</div>
@@ -222,87 +346,155 @@
       <p class="lead">Noetic Flux offers three tiers of human–synthetic integration, from advisory partnership to full cognitive symbiosis.</p>
     </div>
     <div class="grid cols-2">
-      <div class="card">
-        <div class="icon">◐</div>
-        <h3>Mirror Tier — Cognitive Pairing</h3>
-        <p>A synthetic assistant trained on your thinking style, decision patterns, and creative voice. It works alongside you as a second mind that understands context, nuance, and intent.</p>
-        <span class="tag">Entry Level</span>
+      <div class="circle">
+        <div class="ring"></div>
+        <div class="center">
+          <div class="inner tilt-wrap">
+            <div class="card">
+              <div class="card-light"></div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:800;color:var(--accent);margin-bottom:14px">Mirror</div>
+              <h3>Tier — Cognitive Pairing</h3>
+              <p>A synthetic assistant trained on your thinking style, decision patterns, and creative voice. It works alongside you as a second mind.</p>
+              <span class="tag">Entry Level</span>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="card">
-        <div class="icon">◑</div>
-        <h3>Fuse Tier — Shared Workspace</h3>
-        <p>A persistent synthetic intelligence that co-reasons with you across projects, learning in real time and maintaining shared memory between you and your AI partner.</p>
-        <span class="tag">Standard</span>
+      <div class="circle">
+        <div class="ring"></div>
+        <div class="center">
+          <div class="inner tilt-wrap">
+            <div class="card">
+              <div class="card-light"></div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:800;color:var(--accent-2);margin-bottom:14px">Fuse</div>
+              <h3>Tier — Shared Workspace</h3>
+              <p>A persistent synthetic intelligence that co-reasons with you across projects, learning in real time with shared memory.</p>
+              <span class="tag">Standard</span>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="card">
-        <div class="icon">◌</div>
-        <h3>One Form — Deep Integration</h3>
-        <p>Full consciousness–synthetic integration: a unified cognitive architecture where human intuition and synthetic precision operate as a single form of intelligence.</p>
-        <span class="tag">Bespoke</span>
+      <div class="circle">
+        <div class="ring"></div>
+        <div class="center">
+          <div class="inner tilt-wrap">
+            <div class="card">
+              <div class="card-light"></div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:800;color:var(--phosphor);margin-bottom:14px">One</div>
+              <h3>Form — Deep Integration</h3>
+              <p>Full consciousness–synthetic integration: a unified cognitive architecture where intuition and precision operate as one.</p>
+              <span class="tag">Bespoke</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
-<section id="process" class="section" style="background:rgba(15,23,30,0.4)">
+<div class="drip">
+  <svg viewBox="0 0 1200 64" preserveAspectRatio="none">
+    <path d="M0,0 C300,0 300,60 600,60 C900,60 900,0 1200,0 V64 H0 Z" />
+  </svg>
+</div>
+<section id="process" class="section fracture">
   <div class="container">
     <div class="section-header">
       <div class="kicker">How It Works</div>
       <h2>From Mind to Form</h2>
     </div>
     <div class="grid cols-2" style="grid-template-columns:repeat(3,1fr)">
-      <div class="card" style="text-align:center">
-        <div style="font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;color:var(--accent);margin-bottom:14px">01</div>
-        <h3>Mapping</h3>
-        <p>We record the structure of your cognition — reasoning, memory, creative patterns.</p>
+      <div class="circle">
+        <div class="ring"></div>
+        <div class="center">
+          <div class="inner tilt-wrap">
+            <div class="card" style="text-align:center">
+              <div class="card-light"></div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:800;color:var(--accent);margin-bottom:14px">01</div>
+              <h3>Mapping</h3>
+              <p>We record the structure of your cognition — reasoning, memory, creative patterns.</p>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="card" style="text-align:center">
-        <div style="font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;color:var(--accent-2);margin-bottom:14px">02</div>
-        <h3>Scaffolding</h3>
-        <p>A synthetic mind is built around your cognitive architecture.</p>
+      <div class="circle">
+        <div class="ring"></div>
+        <div class="center">
+          <div class="inner tilt-wrap">
+            <div class="card" style="text-align:center">
+              <div class="card-light"></div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:800;color:var(--accent-2);margin-bottom:14px">02</div>
+              <h3>Scaffolding</h3>
+              <p>A synthetic mind is built around your cognitive architecture.</p>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="card" style="text-align:center">
-        <div style="font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;color:var(--glow);margin-bottom:14px">03</div>
-        <h3>Integration</h3>
-        <p>Two minds become one form. You think with it, not just through it.</p>
+      <div class="circle">
+        <div class="ring"></div>
+        <div class="center">
+          <div class="inner tilt-wrap">
+            <div class="card" style="text-align:center">
+              <div class="card-light"></div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:800;color:var(--phosphor);margin-bottom:14px">03</div>
+              <h3>Integration</h3>
+              <p>Two minds become one form. You think with it, not just through it.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="contact" class="section">
+<div class="drip">
+  <svg viewBox="0 0 1200 64" preserveAspectRatio="none">
+    <path d="M0,64 C300,64 300,4 600,4 C900,4 900,64 1200,64 V0 H0 Z" />
+  </svg>
+</div>
+<section id="contact" class="section fracture">
   <div class="container">
-    <div class="band">
-      <h2>Request an Integration</h2>
-      <p>Noetic Flux is currently accepting a limited number of integration partners. Tell us about your mind and what you wish to build together.</p>
-      <form id="contactForm" novalidate>
-        <div class="form-grid">
-          <div>
-            <label style="display:block;font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#94a3b8;margin-bottom:8px">Name</label>
-            <input type="text" required placeholder="Your name">
-          </div>
-          <div>
-            <label style="display:block;font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#94a3b8;margin-bottom:8px">Email</label>
-            <input type="email" required placeholder="you@example.com">
-          </div>
-          <div style="grid-column:1/-1">
-            <label style="display:block;font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#94a3b8;margin-bottom:8px">Integration tier of interest</label>
-            <select required>
-              <option value="">Select a tier</option>
-              <option>Mirror Tier — Cognitive Pairing</option>
-              <option>Fuse Tier — Shared Workspace</option>
-              <option>One Form — Deep Integration</option>
-              <option>Consultation / Advisory</option>
-            </select>
-          </div>
-          <div style="grid-column:1/-1">
-            <label style="display:block;font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#94a3b8;margin-bottom:8px">Message</label>
-            <textarea required placeholder="Describe your project..."></textarea>
-          </div>
-          <div style="grid-column:1/-1">
-            <button type="submit" class="btn primary" style="width:100%">Submit Integration Request</button>
+    <div class="section-header">
+      <div class="kicker">Request Integration</div>
+      <h2>Tell Us About Your Mind</h2>
+    </div>
+    <div class="circle" style="max-width:560px">
+      <div class="ring"></div>
+      <div class="center" style="text-align:left">
+        <div class="inner tilt-wrap">
+          <div class="card">
+            <div class="card-light"></div>
+            <form id="contactForm" novalidate>
+              <div class="form-grid">
+                <div>
+                  <label style="display:block;font-size:.75rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--phosphor);margin-bottom:8px">Name</label>
+                  <input type="text" required placeholder="Your name">
+                </div>
+                <div>
+                  <label style="display:block;font-size:.75rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--phosphor);margin-bottom:8px">Email</label>
+                  <input type="email" required placeholder="you@example.com">
+                </div>
+                <div style="grid-column:1/-1">
+                  <label style="display:block;font-size:.75rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--phosphor);margin-bottom:8px">Integration Tier</label>
+                  <select required style="background:rgba(0,0,0,0.35);border:1px solid var(--phosphor);border-radius:12px;padding:14px 18px;color:#fff;font:inherit;font-size:0.95rem;width:100%">
+                    <option value="">Select a tier</option>
+                    <option>Mirror Tier — Cognitive Pairing</option>
+                    <option>Fuse Tier — Shared Workspace</option>
+                    <option>One Form — Deep Integration</option>
+                    <option>Consultation / Advisory</option>
+                  </select>
+                </div>
+                <div style="grid-column:1/-1">
+                  <label style="display:block;font-size:.75rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--phosphor);margin-bottom:8px">Message</label>
+                  <textarea required placeholder="Describe your project..."></textarea>
+                </div>
+                <div style="grid-column:1/-1">
+                  <button type="submit" class="btn primary" style="width:100%">Submit Integration Request</button>
+                </div>
+              </div>
+            </form>
           </div>
         </div>
-      </form>
+      </div>
     </div>
     <div class="contact-grid" style="margin-top:50px">
       <div class="contact-card">
@@ -318,15 +510,20 @@
       <div class="contact-card">
         <h4>Legal</h4>
         <p>legal@noeticflux.com</p>
-        <p><a href="privacy-policy.html" style="color:var(--accent)">Privacy Policy</a> · <a href="terms-of-conditions.html" style="color:var(--accent)">Terms of Conditions</a></p>
+        <p><a href="privacy-policy.html" style="color:var(--phosphor)">Privacy Policy</a> · <a href="terms-of-conditions.html" style="color:var(--phosphor)">Terms of Conditions</a></p>
       </div>
     </div>
   </div>
 </section>
 
+<div class="drip" style="margin:-2px 0">
+  <svg viewBox="0 0 1200 64" preserveAspectRatio="none">
+    <path d="M0,0 C300,0 300,60 600,60 C900,60 900,0 1200,0 V64 H0 Z" />
+  </svg>
+</div>
 <footer>
   <div class="container">
-    <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:.08em">NOETIC FLUX</span>
+    <span style="font-family:'Space Grotesk',sans-serif;font-weight:800;letter-spacing:.08em">NOETIC FLUX</span>
     <div class="social">
       <a href="#" aria-label="Twitter">⌂</a>
       <a href="#" aria-label="GitHub">⌂</a>
@@ -358,6 +555,27 @@
         b.textContent = 'Integration Request Sent';
         setTimeout(() => { b.textContent = orig; b.disabled = false; form.reset(); }, 1800);
       }, 1200);
+    });
+  })();
+</script>
+
+<script>
+  /* Tilt card — mouse tracking glow */
+  (function(){
+    document.querySelectorAll('.card').forEach(card=>{
+      const light=card.querySelector('.card-light');
+      if(!light)return;
+      card.addEventListener('mousemove',e=>{
+        const r=card.getBoundingClientRect();
+        const lx=((e.clientX-r.left)/r.width*100);
+        const ly=((e.clientY-r.top)/r.height*100);
+        light.style.setProperty('--lx',lx+'%');
+        light.style.setProperty('--ly',ly+'%');
+      });
+      card.addEventListener('mouseleave',()=>{
+        light.style.setProperty('--lx','50%');
+        light.style.setProperty('--ly','50%');
+      });
     });
   })();
 </script>
